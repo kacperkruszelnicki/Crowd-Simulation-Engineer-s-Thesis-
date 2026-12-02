@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\App.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\platform\Window.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\render\Shader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\render\AgentRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\render\LineRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\render\ShapeRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\sim\Cabin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\sim\AStar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\sim\Deplaning.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\src\benchmark\Benchmark.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{20E0626F-9D54-38A2-A937-D7C416848B24}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

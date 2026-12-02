@@ -1,5 +1,8 @@
 #version 330 core
 
+// Kolo z funkcji odleglosci: pokrycie piksela clamp(0.5 - d/p, 0, 1) daje gladka krawedz,
+// do tego ciemniejsza obwodka i kreska kierunku ruchu (SDF odcinka).
+
 in vec2 vLocal;
 in vec2 vDir;
 in vec4 vColor;

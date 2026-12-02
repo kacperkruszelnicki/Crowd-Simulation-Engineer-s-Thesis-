@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\7e4debbc9cb63c8cfd321865d48ee8c3\imgui-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\89b62c049d90358a9659042b19479cc9\imgui-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\d2c5fe52379791ad17978d89fbd4f821\imgui-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\imgui-subbuild\CMakeFiles\imgui-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{AF96335D-3FEA-32D5-9A0C-101F7359EA2C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

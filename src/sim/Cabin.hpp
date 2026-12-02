@@ -3,6 +3,9 @@
 #include <string>
 #include <vector>
 
+// Model kabiny jako siatka komórek (kolumny = rzędy, pasy = miejsca w poprzek kadłuba).
+// Numer komórki: pas * szerokość + kolumna. Zasady ruchu i koszt przejścia: forEachNeighbor.
+
 enum class CellType : unsigned char
 {
 	Wall,
@@ -62,23 +65,23 @@ public:
 	float columnX(int col) const { return col * config_.seatPitch; }
 
 	template <typename Visitor>
-	void forEachNeighbor(int cell, Visitor&& visit) const
+	void forEachNeighbor(int cell, Visitor&& visit) const // wspólne zasady ruchu dla A*, Dijkstry i BFS
 	{
 		const int c = col(cell), l = lane(cell);
-		const int dc[4] = { 1, -1, 0, 0 };
-		const int dl[4] = { 0, 0, 1, -1 };
+		const int dc[4] = { 1, -1, 0, 0 }; // zmiana kolumny (wzdłuż kadłuba)
+		const int dl[4] = { 0, 0, 1, -1 }; // zmiana pasa (w poprzek kadłuba)
 		for (int k = 0; k < 4; ++k)
 		{
 			const int nc = c + dc[k], nl = l + dl[k];
 			if (nc < 0 || nc >= width_ || nl < 0 || nl >= height_)
 			{
-				continue;
+				continue; // poza siatką
 
 			}
 			const int n = index(nc, nl);
 			if (!canMove(cell, n, dc[k] != 0))
 			{
-				continue;
+				continue; // ruch zabroniony
 			}
 			visit(n, moveCost(cell, n));
 		}
@@ -87,7 +90,7 @@ public:
 	float moveCost(int from, int to) const
 	{
 		const float d = glm::length(centers_[to] - centers_[from]);
-		return types_[to] == CellType::Seat ? d * seatPenalty : d;
+		return types_[to] == CellType::Seat ? d * seatPenalty : d; // wejście na fotel droższe (x2,5)
 	}
 
 	const std::vector<int>& seats() const { return seats_; }

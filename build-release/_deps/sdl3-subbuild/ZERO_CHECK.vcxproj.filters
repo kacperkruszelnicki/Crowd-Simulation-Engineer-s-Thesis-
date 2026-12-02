@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\sdl3-subbuild\CMakeFiles\e52eaaeab659b7ca79a92f91b1b180fb\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{45977FD6-E96C-383F-9C8A-E2E4A250AFB7}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

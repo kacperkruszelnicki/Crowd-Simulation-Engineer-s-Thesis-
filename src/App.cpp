@@ -214,20 +214,20 @@ void App::handleEvent(const SDL_Event& e)
         camera_.zoomAt(glm::vec2(e.wheel.mouse_x, e.wheel.mouse_y) * density, std::pow(1.15f, e.wheel.y));
 }
 
-void App::update(double frameTime) 
+void App::update(double frameTime) // stały krok symulacji z akumulatorem
 {
     int steps = 0;
     const double t0 = nowMs();
     if (!paused_) 
     {
-        accumulator_ += frameTime * simSpeed_;
-        while (accumulator_ >= kDt && !sim_.finished()) 
+        accumulator_ += frameTime * simSpeed_; // czas klatki x prędkość symulacji
+        while (accumulator_ >= kDt && !sim_.finished()) // tyle kroków kDt, ile mieści się w akumulatorze
         {
             sim_.step(kDt);
             accumulator_ -= kDt;
             if (++steps >= kMaxStepsPerFrame) 
             {
-                accumulator_ = 0.0;
+                accumulator_ = 0.0; // limit kroków na klatkę: porzucenie zaległego czasu
                 break;
             }
         }
@@ -236,7 +236,7 @@ void App::update(double frameTime)
     }
     else if (stepOnce_) 
     {
-        sim_.step(kDt);
+        sim_.step(kDt); // pojedynczy krok w trakcie pauzy
         ++steps;
     }
     stepOnce_ = false;
@@ -262,20 +262,20 @@ void App::render()
     const double t0 = nowMs();
     const glm::vec4& bg = theme_.background;
     glClearColor(bg.r, bg.g, bg.b, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(GL_COLOR_BUFFER_BIT); // bez bufora głębokości: o wierzchu decyduje kolejność
 
     const glm::mat4 viewProj = camera_.viewProj();
-    buildAirframeLines();
+    buildAirframeLines(); // 1. obrys kadłuba i skrzydeł
     lineRenderer_.draw(viewProj);
-    buildCabinShapes();
+    buildCabinShapes(); // 2. elementy kabiny
     shapeRenderer_.draw(viewProj, camera_.pixelsPerMeter);
-    buildPaths();
+    buildPaths(); // 3. trasy pasażerów
     lineRenderer_.draw(viewProj);
-    buildPassengers();
+    buildPassengers(); // 4. pasażerowie
     agentRenderer_.draw(instances_, viewProj, camera_.pixelsPerMeter, renderMode_);
-    renderCpuMs_ = nowMs() - t0;
+    renderCpuMs_ = nowMs() - t0; 
 
-    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData()); // 5. panel na samym końcu
     if (screenshotRequested_) 
     {
         saveScreenshot();
@@ -657,6 +657,17 @@ void App::drawUi()
         ImGui::Checkbox("Rozwiazywanie zakleszczen", &prm.resolveDeadlocks);
     }
 
+
+    if (ImGui::CollapsingHeader("A* (po zmianie: Reset)"))
+    {
+        AStar& astar = sim_.astar();
+        int h = static_cast<int>(astar.heuristic);
+        ImGui::Combo("Heurystyka", &h, "zero (Dijkstra)\0euklidesowa\0manhattan\0wazona\0");
+        astar.heuristic = static_cast<Heuristic>(h);
+        if (astar.heuristic == Heuristic::Weighted)
+            ImGui::SliderFloat("Waga", &astar.weight, 1.0f, 5.0f, "x%.1f");
+    }
+
     if (ImGui::CollapsingHeader("Statystyki", ImGuiTreeNodeFlags_DefaultOpen)) 
     {
         const AStarStats& a = sim_.astarStats();
@@ -688,12 +699,15 @@ void App::drawUi()
         ImGui::TextDisabled("LPM: przesun  kolko: zoom  F: dopasuj  F11: pelny ekran");
     }
 
-    if (ImGui::CollapsingHeader("Seria pomiarow")) 
-    {
-        ImGui::TextWrapped("Uruchamia serie symulacji bez rysowania (drzwi x bagaz x reguly x 5 ziaren) "
-            "i zapisuje wyniki do results/benchmark.csv. Okno zatrzyma sie na kilkanascie sekund.");
+    if (ImGui::CollapsingHeader("Seria pomiarow")) {
+        static int experiment = 1;
+        static const char* kExperiments[] = { "all", "E1", "E2", "E3", "E4", "E5", "E6", "E7" };
+        ImGui::TextWrapped("Uruchamia serie symulacji bez rysowania (10 ziaren na konfiguracje) "
+            "i zapisuje wyniki do results/benchmark_<eksperyment>.csv. Okno zatrzyma sie na czas pomiaru.");
+        ImGui::Combo("Eksperyment", &experiment, kExperiments, IM_ARRAYSIZE(kExperiments));
         if (ImGui::Button("Uruchom serie")) {
-            const BenchmarkSummary s = runDeplaningBenchmark(RESULTS_DIR "benchmark.csv");
+            const std::string which = kExperiments[experiment];
+            const BenchmarkSummary s = runDeplaningBenchmark(RESULTS_DIR "benchmark_" + which + ".csv", 10, which);
             char buf[256];
             std::snprintf(buf, sizeof(buf), "Gotowe: %d symulacji (%d nieukonczonych) w %.1f s",
                 s.runs, s.unfinished, s.wallSeconds);

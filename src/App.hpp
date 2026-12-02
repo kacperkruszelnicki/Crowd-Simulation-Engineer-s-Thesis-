@@ -9,6 +9,9 @@
 #include <string>
 #include <vector>
 
+// Moduł aplikacji: pętla główna ze stałym krokiem symulacji (akumulator, kDt = 1/60 s),
+// obsługa zdarzeń, rysowanie sceny warstwami, panel Dear ImGui i zrzuty ekranu.
+
 
 struct Theme {
     glm::vec4 background, fuselageEdge, fuselage, galley, aisle, seat, seatBack;

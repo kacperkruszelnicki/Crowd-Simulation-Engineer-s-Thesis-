@@ -16,17 +16,17 @@ AgentRenderer::AgentRenderer()
     glGenBuffers(1, &instanceVbo_);
     glBindVertexArray(vao_);
 
-    glBindBuffer(GL_ARRAY_BUFFER, quadVbo_);
+    glBindBuffer(GL_ARRAY_BUFFER, quadVbo_); // wspólny prostokąt, wysyłany do karty raz
     glBufferData(GL_ARRAY_BUFFER, sizeof(corners), corners, GL_STATIC_DRAW);
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void*)0);
 
-    glBindBuffer(GL_ARRAY_BUFFER, instanceVbo_);
+    glBindBuffer(GL_ARRAY_BUFFER, instanceVbo_); // bufor instancji: dane pasażerów
     const GLsizei stride = sizeof(AgentInstance);
 
     glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, stride, (void*)offsetof(AgentInstance, position));
-    glVertexAttribDivisor(1, 1);
+    glVertexAttribDivisor(1, 1); // zmiana raz na instancję, nie na wierzchołek
 
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, (void*)offsetof(AgentInstance, direction));
@@ -74,9 +74,9 @@ void AgentRenderer::drawInstanced(const std::vector<AgentInstance>& agents)
     glBindBuffer(GL_ARRAY_BUFFER, instanceVbo_);
     glBufferData(GL_ARRAY_BUFFER,
         static_cast<GLsizeiptr>(agents.size() * sizeof(AgentInstance)),
-        agents.data(), GL_STREAM_DRAW);
+        agents.data(), GL_STREAM_DRAW); // nowe dane w każdej klatce
 
-    glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, static_cast<GLsizei>(agents.size()));
+    glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, static_cast<GLsizei>(agents.size())); // wszyscy pasażerowie jednym wywołaniem
     drawCalls_ = 1;
 }
 
@@ -87,11 +87,11 @@ void AgentRenderer::drawNaive(const std::vector<AgentInstance>& agents)
 
     for (const AgentInstance& a : agents) 
     {
-        glVertexAttrib2f(1, a.position.x, a.position.y);
+        glVertexAttrib2f(1, a.position.x, a.position.y); // tryb klasyczny: dane ustawiane osobno
         glVertexAttrib2f(2, a.direction.x, a.direction.y);
         glVertexAttrib4f(3, a.color.r, a.color.g, a.color.b, a.color.a);
         glVertexAttrib1f(4, a.radius);
-        glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);  
+        glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);   // osobne wywołanie dla każdego pasażera
     }
     drawCalls_ = static_cast<int>(agents.size());
 

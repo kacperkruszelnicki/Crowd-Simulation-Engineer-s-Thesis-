@@ -1,4 +1,7 @@
 #version 330 core
+
+// Zaokraglony prostokat z funkcji odleglosci (sdRoundBox), wygladzanie jak w agent.frag.
+
 in vec2 vLocal;
 in vec2 vHalfSize;
 in vec4 vColor;

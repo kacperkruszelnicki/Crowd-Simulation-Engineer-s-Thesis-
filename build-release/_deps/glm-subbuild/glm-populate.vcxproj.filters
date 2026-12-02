@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-mkdir.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-download.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-update.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-patch.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-configure.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-build.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-install.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\be775b39cd1a3116b6e84ae58a772787\glm-populate-test.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\136633b800216510013f4970dc035ccb\glm-populate-complete.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\da93192fe8dffbfa3d0d8e3547f0bf50\glm-populate.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\krusz\GitHub\Crowd-Simulation-Engineer-s-Thesis-\build-release\_deps\glm-subbuild\CMakeFiles\glm-populate" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FC69D956-3EEF-3712-8B79-2879CFE9606E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

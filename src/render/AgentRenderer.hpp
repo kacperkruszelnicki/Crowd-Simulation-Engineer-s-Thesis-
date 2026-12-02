@@ -4,6 +4,10 @@
 #include <glm/glm.hpp>
 #include <vector>
 
+// Rysowanie pasażerów jako kół z funkcji odległości (SDF).
+// Tryb instancyjny: jedno glDrawArraysInstanced dla wszystkich pasażerów.
+// Tryb klasyczny (do porównania): osobne glDrawArrays dla każdego pasażera.
+
 struct AgentInstance 
 {
     glm::vec2 position;   

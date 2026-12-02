@@ -3,6 +3,9 @@
 #include <glm/glm.hpp>
 #include <string>
 
+// Wczytanie shadera wierzchołków i fragmentów z plików, kompilacja i łączenie w program.
+// Błąd zgłaszany jest wyjątkiem z nazwą pliku i komunikatem sterownika.
+
 class Shader {
 public:
     Shader(const std::string& vertexPath, const std::string& fragmentPath);

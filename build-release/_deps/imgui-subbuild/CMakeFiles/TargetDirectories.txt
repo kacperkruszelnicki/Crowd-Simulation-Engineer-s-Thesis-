@@ -1,0 +1,3 @@
+C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/imgui-populate.dir
+C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/ALL_BUILD.dir
+C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/ZERO_CHECK.dir

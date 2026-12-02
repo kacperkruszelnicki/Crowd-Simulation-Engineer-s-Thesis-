@@ -8,7 +8,7 @@ namespace
 	constexpr float kInf = std::numeric_limits<float>::infinity();
 }
 
-void Deplaning::reset(const CabinConfig& cabinConfig, std::uint32_t seed)
+void Deplaning::reset(const CabinConfig& cabinConfig, std::uint32_t seed) // kabina i pasażerowie; ziarno -> powtarzalny przebieg
 {
     cabin_.build(cabinConfig);
     astar_.resetStats();
@@ -19,11 +19,11 @@ void Deplaning::reset(const CabinConfig& cabinConfig, std::uint32_t seed)
     stats_ = {};
     stats_.perExit.assign(cabin_.exits().size(), 0);
 
-    computeDistanceFields();
+    computeDistanceFields(); // mapy odległości do każdych drzwi
 
-    std::mt19937 rng(seed);
+    std::mt19937 rng(seed); // generator inicjowany ziarnem
     std::vector<int> seats = cabin_.seats();
-    std::shuffle(seats.begin(), seats.end(), rng);
+    std::shuffle(seats.begin(), seats.end(), rng); // losowy wybór zajętych foteli
     const int count = static_cast<int>(seats.size() * std::clamp(params_.loadFactor, 0.0f, 1.0f) + 0.5f);
     seats.resize(count);
     std::sort(seats.begin(), seats.end());
@@ -56,7 +56,7 @@ void Deplaning::reset(const CabinConfig& cabinConfig, std::uint32_t seed)
     }
 
     for (int i = 0; i < count; ++i)
-        planToBestExit(i, false);
+        planToBestExit(i, false); // trasa początkowa bez kosztu zajętych komórek
 
     stats_.total = count;
     remaining_ = count;
@@ -64,7 +64,7 @@ void Deplaning::reset(const CabinConfig& cabinConfig, std::uint32_t seed)
         stats_.evacuationTime = 0.0;
 }
 
-bool Deplaning::planToBestExit(int i, bool withCongestion)
+bool Deplaning::planToBestExit(int i, bool withCongestion) // A* do każdych drzwi, wybór najtańszej trasy
 {
     const int start = p_.cell[i];
     float bestCost = kInf;
@@ -74,7 +74,7 @@ bool Deplaning::planToBestExit(int i, bool withCongestion)
     AStar::ExtraCost congestion = nullptr;
     if (withCongestion)
     {
-        congestion = [this, i](int cell)
+        congestion = [this, i](int cell) // koszt komórki zajętej przez innego pasażera
             {
                 const int o = occupant_[cell];
                 return (o != -1 && o != i) ? params_.congestionPenalty : 0.0f;
@@ -87,13 +87,16 @@ bool Deplaning::planToBestExit(int i, bool withCongestion)
         float cost = 0.0f;
         if (astar_.findPath(cabin_, start, exits[e].cell, pathBuffer_, &cost, congestion) && cost < bestCost) 
         {
-            bestCost = cost;
+            bestCost = cost; // najtańsze drzwi do tej pory
             bestExit = e;
             bestPath = pathBuffer_;
         }
     }
     if (bestExit < 0)
         return false;
+
+    if (!withCongestion && time_ == 0.0)
+        stats_.initialRouteCost += bestCost;
 
     p_.exit[i] = bestExit;
     p_.path[i] = std::move(bestPath);
@@ -102,7 +105,7 @@ bool Deplaning::planToBestExit(int i, bool withCongestion)
     return true;
 }
 
-void Deplaning::computeDistanceFields() 
+void Deplaning::computeDistanceFields() // Dijkstra od drzwi: koszt drogi z każdej komórki
 {
     const auto& exits = cabin_.exits();
     const int n = cabin_.cellCount();
@@ -120,12 +123,12 @@ void Deplaning::computeDistanceFields()
             const auto [d, u] = open.top();
             open.pop();
             if (d > dist[u])
-                continue;
+                continue; // nieaktualny wpis kolejki
             cabin_.forEachNeighbor(u, [&](int v, float) 
                 {
                 if (cabin_.type(v) == CellType::Exit)
                     return;
-                const float nd = d + cabin_.moveCost(v, u);
+                const float nd = d + cabin_.moveCost(v, u); // koszt od sąsiada do komórki (droga DO drzwi)
                 if (nd < dist[v]) 
                 {
                     dist[v] = nd;
@@ -152,10 +155,10 @@ void Deplaning::step(double dtSeconds)
         const int c = p_.next[i] != -1 ? p_.next[i] : p_.cell[i];
         return p_.exit[i] >= 0 ? distanceToExit(p_.exit[i], c) : kInf;
         };
-    std::sort(order_.begin(), order_.end(), [&](int a, int b) 
+    std::sort(order_.begin(), order_.end(), [&](int a, int b) // kolejność aktualizacji: od najbliższych drzwi
         {
         const float ka = key(a), kb = key(b);
-        return ka != kb ? ka < kb : a < b;
+        return ka != kb ? ka < kb : a < b; // remis: mniejszy numer pasażera
         });
 
     for (int i : order_)
@@ -171,12 +174,12 @@ void Deplaning::update(int i, float dt)
     switch (p_.phase[i]) 
     {
     case Phase::Seated:
-        if (time_ >= p_.standUpTime[i])
+        if (time_ >= p_.standUpTime[i]) // czeka na swój czas wstania
             p_.phase[i] = Phase::Moving;
         return;
 
     case Phase::Luggage:
-        p_.luggageLeft[i] -= dt;
+        p_.luggageLeft[i] -= dt; // odliczanie wyjmowania bagażu
         if (p_.luggageLeft[i] <= 0.0f) 
         {
             p_.luggageDone[i] = 1;
@@ -187,13 +190,13 @@ void Deplaning::update(int i, float dt)
     case Phase::Moving:
         if (p_.next[i] != -1) 
         {
-            p_.progress[i] += dt / p_.moveDuration[i];
+            p_.progress[i] += dt / p_.moveDuration[i]; // postęp przejścia między komórkami
             if (p_.progress[i] >= 1.0f)
                 arrive(i);
         }
         else 
         {
-            tryAdvance(i, dt);
+            tryAdvance(i, dt); // stoi w komórce: ruch albo czekanie
         }
         return;
 
@@ -208,8 +211,8 @@ int Deplaning::nextOnPath(int i) const
     const int pos = p_.pathPos[i] + 1;
     return pos < static_cast<int>(path.size()) ? path[pos] : -1;
 }
-
-void Deplaning::tryAdvance(int i, float dt) 
+ 
+void Deplaning::tryAdvance(int i, float dt)  // ruch albo czekanie i reguły zatorów
 {
     const int here = p_.cell[i];
     const int next = nextOnPath(i);
@@ -219,32 +222,32 @@ void Deplaning::tryAdvance(int i, float dt)
         return;
     }
 
-    const bool enteringAisle = cabin_.type(next) == CellType::Aisle && cabin_.type(here) != CellType::Aisle;
-    const bool aisleFull = enteringAisle && params_.maxInAisle > 0 && inAisle_ >= params_.maxInAisle;
-
+    const bool enteringAisle = cabin_.type(next) == CellType::Aisle && cabin_.type(here) == CellType::Seat;
+    const bool aisleFull = enteringAisle && params_.maxInAisle > 0 && inAisle_ >= params_.maxInAisle; // limit osób w korytarzu
+     
     const int blocker = occupant_[next];
     if (blocker == -1 && !aisleFull) 
     {
-        startMove(i, next);
+        startMove(i, next); // komórka wolna: ruch
         return;
     }
 
-    p_.waitTime[i] += dt;
+    p_.waitTime[i] += dt; // komórka zajęta: czekanie
     p_.totalWait[i] += dt;
     if (aisleFull)
-        return;
+        return; // pełny korytarz: tylko czekanie
 
-    if (params_.resolveDeadlocks && p_.phase[blocker] == Phase::Moving && p_.next[blocker] == -1
-        && nextOnPath(blocker) == here) 
+    if (params_.resolveDeadlocks && p_.phase[blocker] == Phase::Moving && p_.next[blocker] == -1 
+        && nextOnPath(blocker) == here)  // zakleszczenie: blokujący czeka na komórkę pasażera i
     {
-        const int yielder = std::max(i, blocker);
+        const int yielder = std::max(i, blocker); // ustępuje większy numer
         const int other = std::min(i, blocker);
         if (relocate(yielder, true, other) || relocate(other, true, yielder))
             ++stats_.deadlocks;
         return;
     }
 
-    p_.retryTimer[i] += dt;
+    p_.retryTimer[i] += dt; // reguły najwyżej raz na próg czekania
     if (p_.retryTimer[i] < params_.waitThreshold)
         return;
     p_.retryTimer[i] = 0.0f;
@@ -252,28 +255,28 @@ void Deplaning::tryAdvance(int i, float dt)
     if (params_.dynamicReplan && cabin_.exits().size() > 1 && cabin_.type(here) != CellType::Seat) 
     {
         ++stats_.replans;
-        planToBestExit(i, true);
+        planToBestExit(i, true); // A* z kosztem zajętych komórek
         const int newNext = nextOnPath(i);
         if (newNext != -1 && occupant_[newNext] == -1)
-            return;
+            return; // nowa trasa jest wolna
     }
     if (params_.relocation)
-        relocate(i, false, -1);
+        relocate(i, false, -1); // najbliższe wolne miejsce
 }
 
 void Deplaning::startMove(int i, int to) 
 {
     const int from = p_.cell[i];
     p_.next[i] = to;
-    occupant_[to] = i;
+    occupant_[to] = i; // rezerwacja komórki docelowej
     p_.progress[i] = 0.0f;
     p_.waitTime[i] = 0.0f;
     p_.retryTimer[i] = 0.0f;
 
     const bool inRow = cabin_.type(from) == CellType::Seat || cabin_.type(to) == CellType::Seat;
-    const float speed = p_.speed[i] * (inRow ? params_.seatSpeedFactor : 1.0f);
+    const float speed = p_.speed[i] * (inRow ? params_.seatSpeedFactor : 1.0f); // w rzędzie foteli wolniej
     const float distance = glm::length(cabin_.center(to) - cabin_.center(from));
-    p_.moveDuration[i] = std::max(distance / speed, 0.05f);
+    p_.moveDuration[i] = std::max(distance / speed, 0.05f); // nigdy zero, bo przez nią dzielimy
 
     if (cabin_.type(to) == CellType::Aisle && cabin_.type(from) != CellType::Aisle)
         ++inAisle_;
@@ -283,7 +286,7 @@ void Deplaning::arrive(int i)
 {
     const int from = p_.cell[i];
     const int to = p_.next[i];
-    occupant_[from] = -1;
+    occupant_[from] = -1; // zwolnienie poprzedniej komórki
     p_.cell[i] = to;
     p_.next[i] = -1;
     p_.progress[i] = 0.0f;
@@ -296,7 +299,7 @@ void Deplaning::arrive(int i)
 
     if (cabin_.type(to) == CellType::Exit) 
     {
-        p_.phase[i] = Phase::Exited;
+        p_.phase[i] = Phase::Exited; // pasażer opuścił samolot
         occupant_[to] = -1;
         p_.exitTime[i] = static_cast<float>(time_);
         ++stats_.perExit[p_.exit[i]];
@@ -307,12 +310,12 @@ void Deplaning::arrive(int i)
 
     if (cabin_.type(to) == CellType::Aisle && p_.hasLuggage[i] && !p_.luggageDone[i]) 
     {
-        p_.phase[i] = Phase::Luggage;
+        p_.phase[i] = Phase::Luggage; // pierwsze wejście do korytarza z bagażem
         p_.luggageLeft[i] = p_.luggageTime[i];
     }
 }
 
-bool Deplaning::relocate(int i, bool allowBackwards, int avoidPathOf) 
+bool Deplaning::relocate(int i, bool allowBackwards, int avoidPathOf) // BFS do wolnej komórki, potem A* do tych samych drzwi
 {
     if (p_.next[i] != -1 || p_.exit[i] < 0)
         return false;
@@ -348,21 +351,21 @@ bool Deplaning::relocate(int i, bool allowBackwards, int avoidPathOf)
     for (std::size_t head = 0; head < bfsQueue_.size() && target == -1; ++head) 
     {
         const int u = bfsQueue_[head];
-        if (bfsDepth_[u] >= params_.relocationRadius)
+        if (bfsDepth_[u] >= params_.relocationRadius) // ograniczony zasięg (domyślnie 12)
             continue;
         cabin_.forEachNeighbor(u, [&](int v, float) 
             {
             if (target != -1 || bfsSeen_[v] == bfsStamp_)
                 return;
-            if (occupant_[v] != -1 || cabin_.type(v) == CellType::Exit)
+            if (occupant_[v] != -1 || cabin_.type(v) == CellType::Exit) // tylko przez wolne komórki, nie przez wyjścia
                 return;
             bfsSeen_[v] = bfsStamp_;
             bfsParent_[v] = u;
             bfsDepth_[v] = bfsDepth_[u] + 1;
             bfsQueue_.push_back(v);
 
-            const bool ok = allowBackwards ? !onOtherPath(v)
-                : distanceToExit(p_.exit[i], v) < startDist - 0.01f;
+            const bool ok = allowBackwards ? !onOtherPath(v) // zakleszczenie: nie na trasę drugiej osoby
+                : distanceToExit(p_.exit[i], v) < startDist - 0.01f; // zwykły zator: tylko bliżej drzwi
             if (ok)
                 target = v;
             });

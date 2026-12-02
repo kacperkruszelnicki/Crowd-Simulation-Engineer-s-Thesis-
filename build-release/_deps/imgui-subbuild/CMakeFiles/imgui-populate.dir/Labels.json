@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/imgui-populate"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/d2c5fe52379791ad17978d89fbd4f821/imgui-populate.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/89b62c049d90358a9659042b19479cc9/imgui-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/imgui-subbuild/CMakeFiles/7e4debbc9cb63c8cfd321865d48ee8c3/imgui-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"imgui-populate"
+		],
+		"name" : "imgui-populate"
+	}
+}

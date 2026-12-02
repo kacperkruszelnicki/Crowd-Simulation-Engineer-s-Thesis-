@@ -4,6 +4,8 @@
 #include <glm/glm.hpp>
 #include <vector>
 
+// Rysowanie odcinków (GL_LINES): obrys kadłuba i skrzydeł oraz trasy pasażerów.
+
 class LineRenderer 
 {
 public:

@@ -6,6 +6,10 @@
 #include <random>
 #include <vector>
 
+// Symulacja wysiadania: tworzenie pasażerów (ziarno -> powtarzalny przebieg),
+// krok symulacji (aktualizacja po kolei od najbliższych drzwi), rezerwacja komórek,
+// reguły zatorów (zakleszczenia, ponowne A*, wolne miejsce) i statystyki.
+
 enum class Phase : unsigned char { Seated, Moving, Luggage, Exited };
 
 struct DeplaningParams {
@@ -13,15 +17,15 @@ struct DeplaningParams {
     float standUpMin = 0.5f;           
     float standUpMax = 6.0f;
     float luggageProbability = 0.6f;   
-    float luggageMin = 3.0f;           
-    float luggageMax = 8.0f;
+    float luggageMin = 5.0f;           
+    float luggageMax = 12.0f;
     float walkSpeedMin = 0.8f;         
     float walkSpeedMax = 1.2f;
     float seatSpeedFactor = 0.5f;      
 
     float waitThreshold = 3.0f;        
     float congestionPenalty = 3.0f;    
-    int maxInAisle = 0;                
+    int maxInAisle = 0;
     int relocationRadius = 12;         
 
     bool dynamicReplan = true;         
@@ -38,6 +42,7 @@ struct DeplaningStats {
     int relocations = 0;
     int deadlocks = 0;
     int maxInAisle = 0;
+    double initialRouteCost = 0.0;
 };
 
 struct Passengers {
@@ -80,6 +85,7 @@ public:
     DeplaningParams& params() { return params_; }
     const DeplaningStats& stats() const { return stats_; }
     const AStarStats& astarStats() const { return astar_.stats(); }
+    AStar& astar() { return astar_; }
     int occupant(int cell) const { return occupant_[cell]; }
     int inAisle() const { return inAisle_; }
 

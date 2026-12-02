@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/sdl3-populate"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/e52eaaeab659b7ca79a92f91b1b180fb/sdl3-populate.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/9a37716c13519cc5e30e8d82b98009ca/sdl3-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/krusz/GitHub/Crowd-Simulation-Engineer-s-Thesis-/build-release/_deps/sdl3-subbuild/CMakeFiles/ff59e05fef1a0e899bb9aa54ffdd2200/sdl3-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"sdl3-populate"
+		],
+		"name" : "sdl3-populate"
+	}
+}

@@ -111,11 +111,11 @@ void Cabin::addExit(const char* name, int col, int lane)
 bool Cabin::canMove(int from, int to, bool alongFuselage) const 
 {
 	const CellType a = types_[from], b = types_[to];
-	if (a == CellType::Wall || b == CellType::Wall)
+	if (a == CellType::Wall || b == CellType::Wall) // przez ścianę nie wolno
 	{
 		return false;
 	}
-	if (alongFuselage) 
+	if (alongFuselage) // wzdłuż kadłuba tylko korytarzem i podłogą
 	{
 		const bool aWalk = a == CellType::Aisle || a == CellType::Floor;
 		const bool bWalk = b == CellType::Aisle || b == CellType::Floor;

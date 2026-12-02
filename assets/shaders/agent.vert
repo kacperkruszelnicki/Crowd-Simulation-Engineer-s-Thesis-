@@ -1,5 +1,8 @@
 #version 330 core
 
+// Powieksza wspolny prostokat do promienia pasazera (+1,5 piksela marginesu)
+// i ustawia go w polozeniu pasazera (dane instancji).
+
 layout (location = 0) in vec2 aCorner;   
 layout (location = 1) in vec2 iPos;      
 layout (location = 2) in vec2 iDir;     

@@ -4,6 +4,8 @@
 #include <glm/glm.hpp>
 #include <vector>
 
+// Rysowanie elementów kabiny jako zaokrąglonych prostokątów (SDF), zawsze instancyjnie.
+
 struct ShapeInstance
 {
 	glm::vec2 center;

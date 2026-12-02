@@ -3,6 +3,9 @@
 #include <SDL3/SDL.h>
 #include <glm/glm.hpp>
 
+// Okno SDL3 z kontekstem OpenGL 3.3 core (funkcje OpenGL ładowane przez glad),
+// synchronizacja pionowa i tryb pełnoekranowy.
+
 class Window
 {
 public:

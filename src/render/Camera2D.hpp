@@ -3,6 +3,9 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
+// Kamera 2D: środek widoku i skala w pikselach na metr (2-300).
+// Tworzy macierz rzutu prostokątnego; przybliżanie względem kursora.
+
 class Camera2D 
 {
 public:
